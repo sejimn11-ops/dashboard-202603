@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026년 03월 손익실적 보고</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F8FAFC; color: #0F172A; line-height: 1.5;
+    padding: 24px; max-width: 1400px; margin: 0 auto;
+  }
+  h1 { font-size: 26px; font-weight: 700; color: #0F172A; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #64748B; margin-bottom: 24px; }
+  .section-title { font-size: 16px; font-weight: 700; margin: 32px 0 8px; }
+  .section-unit { font-size: 11px; color: #94A3B8; margin-bottom: 12px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+    background: #E2E8F0; border: 1px solid #E2E8F0; margin-bottom: 8px; }
+  .kpi-card { background: #FFFFFF; padding: 14px 16px; min-height: 110px;
+    display: flex; flex-direction: column; justify-content: space-between; }
+  .kpi-label { font-size: 11px; color: #64748B; font-weight: 600; }
+  .kpi-value { font-size: 24px; font-weight: 700; color: #0F172A; text-align: center; margin: 6px 0; }
+  .kpi-value.blue { color: #1E3A8A; }
+  .kpi-value.red { color: #DC2626; }
+  .kpi-sub { font-size: 10px; color: #94A3B8; }
+  .kpi-badge { display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 6px; margin-top: 4px; }
+  .kpi-badge.loss { background: #DC2626; color: white; }
+  .bar { font-family: 'Consolas', monospace; font-size: 10px; color: #CBD5E1; margin: 4px 0; }
+  .bar .filled { color: #334155; }
+  .bar.blue .filled { color: #1E3A8A; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; background: white; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid #E2E8F0; }
+  th { background: #F1F5F9; color: #475569; font-weight: 600; font-size: 11px; }
+  th:first-child, td:first-child { text-align: left; }
+  .row-head { background: #1E3A8A; color: white; font-weight: 700; }
+  .row-sub { background: #E0F2FE; color: #0C4A6E; font-weight: 700; }
+  .row-indent { color: #334155; padding-left: 20px !important; }
+  .row-dark { background: #F1F5F9; color: #475569; font-style: italic; font-size: 11px; }
+  .pos { color: #059669; } .neg { color: #DC2626; }
+  .up::before { content: "▲ "; color: #059669; }
+  .down::before { content: "▼ "; color: #DC2626; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .chart-box { background: white; border: 1px solid #E2E8F0; padding: 16px; margin: 8px 0; }
+  .chart-box h3 { font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  .kpi-small-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .kpi-small { background: white; border: 1px solid #E2E8F0; padding: 12px; }
+  .kpi-small .lbl { font-size: 11px; color: #64748B; }
+  .kpi-small .val { font-size: 20px; font-weight: 700; margin: 4px 0; }
+  .kpi-small .pct { font-size: 11px; color: #94A3B8; }
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .kpi-small-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #E2E8F0;
+    font-size: 11px; color: #94A3B8; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>2026년 03월 손익실적 보고</h1>
+  <p class="subtitle">2026년 1분기 · 3월 당기 실적 및 누적 실적 · YoY 증감 · 사업계획(BP) 달성</p>
+</header>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-label">3월 매출액</div><div class="kpi-value">2,114M</div><div class="bar">░░░░░░░░░░░░░░░░░░░░</div><div class="kpi-sub">YoY ▼38.0%</div></div>
+  <div class="kpi-card"><div class="kpi-label">3월 매출총이익률</div><div class="kpi-value">14.0%</div><div class="bar"><span class="filled">████████</span>░░░░░░░░░░░░</div><div class="kpi-sub">YoY ▼0.9%p</div></div>
+  <div class="kpi-card"><div class="kpi-label">3월 BP 매출 달성률</div><div class="kpi-value blue">55.6%</div><div class="bar blue"><span class="filled">███████████</span>░░░░░░░░░</div><div class="kpi-sub">Δ (1,689M)</div></div>
+  <div class="kpi-card"><div class="kpi-label">1~3월 누적 매출액</div><div class="kpi-value">11,836M</div><div class="bar"><span class="filled">████</span>░░░░░░░░░░░░░░░░</div><div class="kpi-sub">YoY ▼17.2%</div></div>
+  <div class="kpi-card"><div class="kpi-label">1~3월 매출총이익률</div><div class="kpi-value">12.9%</div><div class="bar"><span class="filled">████████████</span>░░░░░░░░</div><div class="kpi-sub">YoY ▲1.2%p</div></div>
+  <div class="kpi-card"><div class="kpi-label">BP 대비 매출 달성률</div><div class="kpi-value blue">78.2%</div><div class="bar blue"><span class="filled">████████████████</span>░░░░</div><div class="kpi-sub">Δ (3,296M)</div></div>
+  <div class="kpi-card"><div class="kpi-label">3월 영업이익</div><div class="kpi-value red">(336M)</div><div class="kpi-sub">YoY ▼12.6%</div><span class="kpi-badge loss">영업이익 적자</span></div>
+  <div class="kpi-card"><div class="kpi-label">3월 영업이익률</div><div class="kpi-value red">-15.9%</div><div class="kpi-sub">YoY ▲2.0%p</div></div>
+  <div class="kpi-card"><div class="kpi-label">3월 BP 영업이익</div><div class="kpi-value red">Δ (381M)</div><div class="kpi-sub">BP 대비 초과 적자</div></div>
+  <div class="kpi-card"><div class="kpi-label">1~3월 누적 영업이익</div><div class="kpi-value red">(276M)</div><div class="kpi-sub">YoY ▲118.8%</div><span class="kpi-badge loss">누적 영업이익 적자</span></div>
+  <div class="kpi-card"><div class="kpi-label">1~3월 영업이익률</div><div class="kpi-value red">-2.3%</div><div class="kpi-sub">YoY ▼0.0%p</div></div>
+  <div class="kpi-card"><div class="kpi-label">BP 대비 영업이익</div><div class="kpi-value red">Δ (501M)</div><div class="kpi-sub">BP 대비 초과 적자</div></div>
+</div>
+
+<h2 class="section-title">01 &nbsp; P&L 요약 · 누적 1~3월 전기 대비 / BP 대비</h2>
+<p class="section-unit">(단위: 백만)</p>
+<table>
+<thead><tr><th></th><th>전기 1~3월</th><th>당기 1~3월</th><th>YoY</th><th>BP 1~3월</th><th>달성률</th><th>BP차이</th></tr></thead>
+<tbody>
+<tr class="row-head"><td>매출액</td><td>14,289</td><td>11,836</td><td class="down">17.2%</td><td>15,132</td><td>78.2%</td><td class="neg">-3,296</td></tr>
+<tr><td>매출원가</td><td>12,627</td><td>10,314</td><td class="down">18.3%</td><td>12,548</td><td>82.2%</td><td class="neg">-2,233</td></tr>
+<tr class="row-sub"><td>매출총이익</td><td>1,662</td><td>1,522</td><td class="down">8.4%</td><td>2,585</td><td>58.9%</td><td class="neg">-1,062</td></tr>
+<tr class="row-dark"><td>&nbsp;&nbsp;GP%</td><td>11.6%</td><td>12.9%</td><td></td><td>17.1%</td><td></td><td></td></tr>
+<tr class="row-head"><td>판관비</td><td>1,788</td><td>1,798</td><td class="up">0.5%</td><td>2,360</td><td>76.2%</td><td class="pos">-562</td></tr>
+<tr><td class="row-indent">인건비</td><td>729</td><td>753</td><td class="up">3.4%</td><td>640</td><td>117.7%</td><td class="neg">+114</td></tr>
+<tr><td class="row-indent">영업마케팅비</td><td>169</td><td>211</td><td class="up">25.0%</td><td>812</td><td>26.0%</td><td class="pos">-601</td></tr>
+<tr><td class="row-indent">운반비</td><td>110</td><td>64</td><td class="down">42.4%</td><td>163</td><td>39.1%</td><td class="pos">-99</td></tr>
+<tr><td class="row-indent">연구개발비</td><td>229</td><td>223</td><td class="down">2.7%</td><td>248</td><td>90.0%</td><td class="pos">-25</td></tr>
+<tr><td class="row-indent">기타경비</td><td>418</td><td>429</td><td class="up">2.7%</td><td>355</td><td>120.9%</td><td class="neg">+74</td></tr>
+<tr><td class="row-indent">감가상각비</td><td>134</td><td>119</td><td class="down">11.4%</td><td>143</td><td>83.0%</td><td class="pos">-24</td></tr>
+<tr class="row-sub"><td>영업이익</td><td>(126)</td><td class="neg">(276)</td><td></td><td>225</td><td></td><td class="neg">-501</td></tr>
+<tr class="row-dark"><td>&nbsp;&nbsp;OP%</td><td>-0.9%</td><td>-2.3%</td><td></td><td>1.5%</td><td></td><td>-3.8%p</td></tr>
+</tbody></table>
+
+<div class="two-col">
+<div>
+<h2 class="section-title">02 &nbsp; 부문별 손익 · 3월 당월</h2>
+<p class="section-unit">(단위: 백만)</p>
+<table>
+<thead><tr><th></th><th>당월</th><th>전년</th><th>계획</th><th>YoY</th><th>달성률</th></tr></thead>
+<tbody>
+<tr class="row-head"><td colspan="6">해외영업</td></tr>
+<tr><td>매출액</td><td>853</td><td>249</td><td>619</td><td class="up">242.7%</td><td>137.7%</td></tr>
+<tr><td>매출총이익</td><td>122</td><td>4</td><td>96</td><td class="up">3263%</td><td>126.8%</td></tr>
+<tr><td>판관비</td><td>98</td><td>46</td><td>92</td><td class="up">112.1%</td><td>107.5%</td></tr>
+<tr class="row-sub"><td>영업이익</td><td class="pos">24</td><td class="neg">(43)</td><td>5</td><td></td><td>481.9%</td></tr>
+<tr class="row-head"><td colspan="6">국내영업</td></tr>
+<tr><td>매출액</td><td>181</td><td>399</td><td>901</td><td class="down">54.8%</td><td>20.0%</td></tr>
+<tr><td>매출총이익</td><td>91</td><td>183</td><td>488</td><td class="down">50.2%</td><td>18.7%</td></tr>
+<tr><td>판관비</td><td>247</td><td>196</td><td>429</td><td class="up">25.9%</td><td>57.5%</td></tr>
+<tr class="row-sub"><td>영업이익</td><td class="neg">(156)</td><td class="neg">(13)</td><td>59</td><td></td><td>-263%</td></tr>
+<tr class="row-head"><td colspan="6">LENS</td></tr>
+<tr><td>매출액</td><td>162</td><td>318</td><td>372</td><td class="down">48.9%</td><td>43.7%</td></tr>
+<tr><td>매출총이익</td><td>21</td><td class="neg">(19)</td><td>24</td><td></td><td>88.3%</td></tr>
+<tr><td>판관비</td><td>5</td><td>4</td><td>8</td><td class="up">9.2%</td><td>61.9%</td></tr>
+<tr class="row-sub"><td>영업이익</td><td class="pos">17</td><td class="neg">(23)</td><td>17</td><td></td><td>100.2%</td></tr>
+<tr class="row-dark"><td>합계</td><td>1,196</td><td>966</td><td>1,892</td><td class="up">23.8%</td><td>63.2%</td></tr>
+</tbody></table>
+</div>
+<div>
+<h2 class="section-title">03 &nbsp; 부문별 손익 · 1~3월 누적</h2>
+<p class="section-unit">(단위: 백만)</p>
+<table>
+<thead><tr><th></th><th>당기누적</th><th>전기누적</th><th>계획누적</th><th>YoY</th><th>달성률</th></tr></thead>
+<tbody>
+<tr class="row-head"><td colspan="6">해외영업</td></tr>
+<tr><td>매출액</td><td>2,135</td><td>1,831</td><td>1,602</td><td class="up">16.6%</td><td>133.3%</td></tr>
+<tr><td>매출총이익</td><td>142</td><td class="neg">(131)</td><td>298</td><td></td><td>47.5%</td></tr>
+<tr><td>판관비</td><td>299</td><td>181</td><td>301</td><td class="up">65.4%</td><td>99.5%</td></tr>
+<tr class="row-sub"><td>영업이익</td><td class="neg">(158)</td><td class="neg">(312)</td><td class="neg">(3)</td><td></td><td>5297%</td></tr>
+<tr class="row-head"><td colspan="6">국내영업</td></tr>
+<tr><td>매출액</td><td>718</td><td>885</td><td>1,694</td><td class="down">18.8%</td><td>42.4%</td></tr>
+<tr><td>매출총이익</td><td>368</td><td>406</td><td>830</td><td class="down">9.4%</td><td>44.3%</td></tr>
+<tr><td>판관비</td><td>598</td><td>546</td><td>1,294</td><td class="up">9.5%</td><td>46.2%</td></tr>
+<tr class="row-sub"><td>영업이익</td><td class="neg">(230)</td><td class="neg">(140)</td><td class="neg">(464)</td><td></td><td>49.5%</td></tr>
+<tr class="row-head"><td colspan="6">LENS</td></tr>
+<tr><td>매출액</td><td>748</td><td>842</td><td>1,022</td><td class="down">11.2%</td><td>73.3%</td></tr>
+<tr><td>매출총이익</td><td>52</td><td class="neg">(30)</td><td>0</td><td></td><td>-</td></tr>
+<tr><td>판관비</td><td>18</td><td>15</td><td>23</td><td class="up">14.6%</td><td>78.7%</td></tr>
+<tr class="row-sub"><td>영업이익</td><td class="pos">35</td><td class="neg">(46)</td><td class="neg">(22)</td><td></td><td>-</td></tr>
+<tr class="row-dark"><td>합계</td><td>3,601</td><td>3,558</td><td>4,318</td><td class="up">1.2%</td><td>83.4%</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<div class="two-col">
+<div class="chart-box"><h3>부문별 당월 매출 · 3월 (백만)</h3><canvas id="chart-monthly" height="200"></canvas></div>
+<div class="chart-box"><h3>부문별 누적 매출 · 1~3월 (백만)</h3><canvas id="chart-cum" height="200"></canvas></div>
+</div>
+
+<h2 class="section-title">04 &nbsp; 외상매출금 현황 · 3월 채권연령 분석</h2>
+<p class="section-unit">(단위: 백만)</p>
+<div class="kpi-small-grid">
+<div class="kpi-small"><div class="lbl">총 채권 잔액</div><div class="val">4,182</div><div class="pct">매출채권회전일수 145일</div></div>
+<div class="kpi-small"><div class="lbl">단기채권 (3개월 이내)</div><div class="val pos">2,197</div><div class="pct">52.5%</div></div>
+<div class="kpi-small"><div class="lbl">장기채권 (6개월 이상)</div><div class="val">1,984</div><div class="pct">47.5%</div></div>
+<div class="kpi-small"><div class="lbl">부실채권 위험 (12개월+)</div><div class="val neg">734</div><div class="pct">17.6%</div></div>
+</div>
+<div class="two-col" style="margin-top:16px">
+<table>
+<thead><tr><th>부문</th><th>채권합계</th><th>12개월 매출</th><th>매출대비</th><th>구성비</th></tr></thead>
+<tbody>
+<tr><td>해외영업</td><td>2,026</td><td>5,122</td><td>39.6%</td><td>48.4%</td></tr>
+<tr><td>국내영업</td><td>1,733</td><td>4,546</td><td>38.1%</td><td>41.4%</td></tr>
+<tr><td>LENS</td><td>423</td><td>833</td><td>50.8%</td><td>10.1%</td></tr>
+<tr class="row-dark"><td>합계</td><td>4,182</td><td>10,500</td><td>39.8%</td><td>100%</td></tr>
+</tbody></table>
+<div class="chart-box"><h3>채권연령 분포 (백만)</h3><canvas id="chart-aging" height="200"></canvas></div>
+</div>
+
+<h2 class="section-title">06 &nbsp; 100% SPEED LAB · 법인별 수금 관리</h2>
+<p class="section-unit">2026년 03월 기준 · 단위 USD</p>
+<div class="kpi-small-grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="kpi-small"><div class="lbl">연초 이월채권 (1월 기초)</div><div class="val">$9,957,009</div><div class="pct">TOGK $3,113,449 · HOGK $6,277,991 · KOGK $565,569</div></div>
+<div class="kpi-small"><div class="lbl">YTD 매출 실적 (1~3월)</div><div class="val">$2,632,678</div><div class="pct">수금 $2,499,164</div></div>
+<div class="kpi-small"><div class="lbl">연말 채권 예상 잔액 (12월)</div><div class="val pos">$6,507,826</div><div class="pct">TOGK $0 · HOGK $5,681,523 · KOGK $826,303</div></div>
+</div>
+<div class="chart-box" style="margin-top:16px"><h3>월별 채권잔액 추이 · 실적(1~3월) · 예상(4~12월)</h3><canvas id="chart-ar" height="120"></canvas></div>
+<p style="font-size:11px; color:#64748B; margin-top:16px; line-height:1.8">
+① 연초 이월채권 $9,957,009 → 3월말 $10,090,523 (+$133,514), 연말 예상 $6,507,826 · 연간 감소액 $3,449,183<br>
+② TOGK $0 (연말 전액 회수) · HOGK $5,681,523 (안정 유지) · KOGK(SG) $826,303 (전년 대비 증가)<br>
+<strong>T/T 90 DAYS</strong>
+</p>
+<footer>2026년 03월 손익실적 보고 · Generated from Excel Dashboard</footer>
+
+<script>
+const CFG = { responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { position: 'bottom', labels: { font: { family: 'Pretendard', size: 11 } } } } };
+const C = { cur: '#1E3A8A', prev: '#94A3B8', bp: '#DC2626' };
+
+new Chart(document.getElementById('chart-monthly'), { type: 'bar',
+  data: { labels: ['해외영업','국내영업','LENS'],
+    datasets: [
+      { label: '당월', data: [853,181,162], backgroundColor: C.cur },
+      { label: '전년', data: [249,399,318], backgroundColor: C.prev },
+      { label: 'BP', data: [619,901,372], backgroundColor: C.bp }
+    ] }, options: CFG });
+
+new Chart(document.getElementById('chart-cum'), { type: 'bar',
+  data: { labels: ['해외영업','국내영업','LENS'],
+    datasets: [
+      { label: '당기', data: [2135,718,748], backgroundColor: C.cur },
+      { label: '전기', data: [1831,885,842], backgroundColor: C.prev },
+      { label: 'BP', data: [1602,1694,1022], backgroundColor: C.bp }
+    ] }, options: CFG });
+
+new Chart(document.getElementById('chart-aging'), { type: 'bar',
+  data: { labels: ['1개월','2개월','3개월','6개월','9개월','12개월','24개월','24+'],
+    datasets: [
+      { label: '해외영업', data: [628,117,527,752,1,0,2,0], backgroundColor: '#1E3A8A' },
+      { label: '국내영업', data: [197,266,55,130,362,122,288,313], backgroundColor: '#3B82F6' },
+      { label: 'LENS', data: [168,237,2,6,0,0,10,0], backgroundColor: '#93C5FD' }
+    ] }, options: { ...CFG, scales: { x: { stacked: true }, y: { stacked: true } } } });
+
+new Chart(document.getElementById('chart-ar'), { type: 'line',
+  data: { labels: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    datasets: [
+      { label: 'TOGK', data: [3000000,3000000,3000000,3000000,3000000,3000000,3000000,3000000,3000000,3000000,3000000,0], borderColor: '#DC2626', tension: 0.3 },
+      { label: 'HOGK', data: [6882538,6709473,6065226,5870318,4750841,4558616,5685657,5748595,4654773,4539538,4766149,5681523], borderColor: '#1E3A8A', tension: 0.3 },
+      { label: 'KOGK(SG)', data: [673197,680193,1025297,1336464,1392357,1492181,1589848,1710890,825836,848266,788459,826303], borderColor: '#059669', tension: 0.3 },
+      { label: '합계', data: [10555735,10389665,10090523,10206782,9143198,9050797,10275505,10459485,8480609,8387804,8554608,6507826], borderColor: '#0F172A', borderWidth: 3, backgroundColor: 'rgba(15,23,42,0.08)', tension: 0.3, fill: true }
+    ] }, options: { ...CFG, scales: { y: { ticks: { callback: v => '$' + (v/1000000).toFixed(1) + 'M' } } } } });
+</script>
+</body>
+</html>
